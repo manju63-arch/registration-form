@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Registration Form</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><h1>Student Registration</h1><p>Fill in every field, then press Register.</p></header>
+
+  <form id="regForm" action="process.php" method="post" novalidate>
+    <fieldset>
+      <legend>Personal details</legend>
+      <label>Full name <input name="name" required maxlength="60"><small></small></label>
+      <label>Date of birth <input type="date" name="dob" required><small></small></label>
+      <label>Gender
+        <select name="gender" required><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select><small></small></label>
+      <label>Email <input type="email" name="email" required><small></small></label>
+      <label>Mobile number <input type="tel" name="phone" required maxlength="10" inputmode="numeric"><small></small></label>
+    </fieldset>
+    <fieldset>
+      <legend>Course details</legend>
+      <label>Course
+        <select name="course" required><option value="">Select</option><option>Computer Science and Engineering</option><option>Information Science and Engineering</option><option>Electronics and Communication</option><option>Mechanical Engineering</option><option>Civil Engineering</option></select><small></small></label>
+      <label>Previous exam percentage <input type="number" name="percentage" min="0" max="100" step="0.01" required><small></small></label>
+      <label class="wide">Address <textarea name="address" rows="3" required maxlength="250"></textarea><small></small></label>
+      <label class="wide check"><input type="checkbox" name="declare" value="yes" required> I confirm these details are correct.<small></small></label>
+    </fieldset>
+    <div class="actions"><button type="submit">Register</button><button type="reset" class="plain">Clear form</button></div>
+  </form>
+
+  <section id="result" aria-live="polite"></section>
+</main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
